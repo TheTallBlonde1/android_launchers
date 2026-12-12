@@ -29,7 +29,7 @@ and server running, so other tools using them keep working.
 
 The setting is read by `tools/tv.py`, so every tool that reaches the TV through it uses the
 backend: the scripts `tools/disable.sh`, `tools/restore.sh`, `tools/theme.sh` and
-`launcher/build-and-install.sh`, and the Python tools, `tools/check.py` (the check after a
+`scripts/install-launcher.ps1`, and the Python tools, `tools/check.py` (the check after a
 firmware update), `tools/privacy.py`, `tools/bench.py`, `tools/trace.py`,
 `tools/theme_restart.py`, `tools/b64push.py`, `tools/recovery.py` and `tools/manage.py`.
 Their existing safety checks still run, and on a set whose only network ADB is Wireless
@@ -52,7 +52,7 @@ leaves the work to it. Local Network privacy grants the permission to the app th
 Terminal, iTerm2, VS Code - and that daemon outlives the command, which the report reads as the
 grant not reaching it: `adb connect <tv-ip>:5555` answers `failed to connect to '<tv-ip>:5555': No
 route to host (65)` while `tools/tv.py` in the same window reaches the TV. Reported on macOS Sequoia
-in [#3336](https://github.com/Gathin23/cleanyourtv/issues/3336), which names no TV model.
+in #3336, which names no TV model.
 
 The Python client needs nothing here, since it opens its own socket from the window that holds the
 permission. The stock binary is what `TV_ADB_BINARY` runs for a Wireless debugging pairing, and what

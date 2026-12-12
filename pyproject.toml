@@ -1,0 +1,21 @@
+# Python side of android_launchers: the ADB client and device scripts in tools/, the unit tests in tests/unit and
+# the on-device test in tests/device. The scripts are run directly (python tools/tv.py ...), not installed, so this
+# file exists to declare dependencies and tool settings in one place. See docs/python.md.
+[project]
+name = "android-launchers-tools"
+version = "0.1.0"
+description = "ADB tooling and tests for the Sony BRAVIA and MiTV Stick launchers"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dynamic = ["dependencies"]
+
+[project.optional-dependencies]
+# tests/device/fulltest.py reads screenshots with OCR. Heavy, so kept out of the default install.
+e2e = ["Pillow", "rapidocr-onnxruntime"]
+
+[tool.setuptools.dynamic]
+# One list of runtime dependencies, shared with the scripts' "pip install -r tools/requirements.txt" messages.
+dependencies = { file = ["tools/requirements.txt"] }
+
+[tool.setuptools]
+py-modules = []

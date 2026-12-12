@@ -1,0 +1,9 @@
+# batch 8 (2026-11-16): optional Google packages (owner: "remove Google"). Play Services, Play Store, GSF, WebView,
+# the keyboard and the other core packages stay: the TV needs them and this repo never disables them.
+com.google.android.tungsten.setupwraith         # setup wizard; saved Wi-Fi belongs to the system (cname checked), not to it
+com.google.android.leanbacklauncher             # old Android TV launcher, no HOME activity on this build
+com.google.android.onetimeinitializer           # first-boot initialiser
+com.google.android.sss.authbridge               # Google account auth bridge (no Google account on this TV)
+com.google.android.backuptransport              # Google cloud backup
+com.google.android.marvin.talkback              # TalkBack screen reader (Google)
+com.google.android.tts                          # Google text-to-speech

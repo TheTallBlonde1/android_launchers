@@ -1,0 +1,12 @@
+# batch 6 (2026-11-16): apps the owner asked to remove, plus optional Google/Sony services other tested lists disable
+tv.pluto.android                                # Pluto TV (owner: remove streaming apps)
+com.sony.dtv.tvxlauncher.programguide           # Programme Guide (owner: remove)
+com.sony.dtv.timers                             # Timers (owner: remove)
+com.sony.dtv.smarthomesettings                  # "TV Control Setup with Amazon Alexa" (owner: remove). Requests TV_INPUT_HARDWARE but
+                                                # serves no TvInputService (pm query-services), so applied with TVINPUT_ALLOW=1
+com.google.android.partnersetup                 # Google partner setup / client id
+com.google.android.syncadapters.calendar        # calendar sync, nothing on the TV uses it
+com.google.android.syncadapters.contacts        # contacts sync
+com.google.android.speech.pumpkin               # offline "Ok Google" hotword, Assistant is off
+com.sony.dtv.remoteaccess                       # Sony remote-access agent (location + usage stats + internet)
+com.sony.dtv.dialservice                        # DIAL second-screen casting, casting is off

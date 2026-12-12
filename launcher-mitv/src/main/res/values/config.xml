@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MiTV Stick (Android 9) defaults. Everything not set here comes from launcher-core's config.xml.
+  One tile, Sunny TV+ (orange), no HDMI tiles, no speaker button. The stick's Home helper and its remote's
+  Sunny button (keycode 219) open the same app.
+-->
+<resources>
+
+    <string-array name="input_tiles" translatable="false">
+        <item>Sunny TV+|app:com.sunnyplus.tv|#A34A0A|sun</item>
+    </string-array>
+
+    <!-- No grid apps are pulled into the dock: the one tile above is the whole home. -->
+    <bool name="fill_dock">false</bool>
+
+    <string-array name="hidden_apps">
+        <item>com.sunnyplus.tv</item>
+        <item>com.android.vending</item>
+        <item>ch.protonvpn.android</item>
+        <item>flar2.homebutton</item>
+        <item>com.gathin.tvwifi</item>
+    </string-array>
+
+    <string-array name="app_keys" translatable="false">
+        <item>219:com.sunnyplus.tv</item>
+    </string-array>
+
+    <string name="device_label" translatable="false">MiTv Stick</string>
+
+</resources>

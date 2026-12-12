@@ -1,0 +1,19 @@
+{
+  "columns": 3,
+  "dock_row": true,
+  "single_row": true,
+  "dock_title": true,
+  "cinematic_home": true,
+  "cinematic_art": 0,
+  "dock_band": false,
+  "ambient_glow": true,
+  "app_glow": true,
+  "background_color": "#05070C",
+  "show_greeting": false,
+  "show_inputs_pill": false,
+  "show_network_pill": true,
+  "wifi_status_color": true,
+  "vpn_pill": true,
+  "top_menu": false,
+  "hidden_apps": ["com.sony.dtv.tvxlauncher.programguide", "com.sony.dtv.timers", "com.sony.dtv.smarthomesettings", "tv.pluto.android"]
+}

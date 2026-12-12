@@ -1,0 +1,4 @@
+# batch 7 (2026-11-16): Sony telemetry and network servers. Not in any tested list before this TV: check inputs after.
+com.sony.dtv.interactivetvutil                  # Action/Application log collectors (usage stats + internet). Persistent.
+com.sony.dtv.webapi.core                        # REST API behind nginx on port 80 (phone apps, IP control, home automation)
+com.sony.dtv.hddmgr                             # USB HDD recording manager: no USB storage, no Live TV

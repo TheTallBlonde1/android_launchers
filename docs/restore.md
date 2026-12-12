@@ -5,14 +5,14 @@
 Keep the list you applied. One line puts the TV back the way it was:
 
 ```bash
-TV_HOST=192.168.1.50 tools/restore.sh examples/<your tv>/debloat.txt                                    # Android TV
-TV_HOST=192.168.1.50 tools/restore.sh examples/<your tv>/debloat.txt com.google.android.apps.tv.launcherx  # Google TV
+TV_HOST=192.168.1.50 tools/restore.sh devices/<your device>/batch1.txt                                    # Android TV
+TV_HOST=192.168.1.50 tools/restore.sh devices/<your device>/batch1.txt com.google.android.apps.tv.launcherx  # Google TV
 ```
 
 On Windows the same undo is:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File tools\restore.ps1 -TvHost 192.168.1.50 examples\<your tv>\debloat.txt
+powershell -ExecutionPolicy Bypass -File tools\restore.ps1 -TvHost 192.168.1.50 devices\<your device>\batch1.txt
 ```
 
 and on Google TV the call takes the stock launcher as well, `-Stock
@@ -27,7 +27,7 @@ Before `tools/disable.sh` changes anything it writes down what the TV looked lik
 - which component owned Home;
 - the three animation scales.
 
-That record lives in `~/.cleanyourtv/`, one file per TV and list.
+That record lives in `~/.android_launchers/records/`, one file per TV and list.
 
 - The file is named after the address the TV was reached at, so `TV_HOST` is what picks the record:
   a run without it stops with tv.py's line and sends nothing to the TV, rather than falling back to

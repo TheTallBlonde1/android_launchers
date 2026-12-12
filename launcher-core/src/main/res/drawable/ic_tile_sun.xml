@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- input_tiles glyph "sun" (Sunny TV+): a sun with eight rays. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.4" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M12,7.5a4.5,4.5 0,1 1,0 9a4.5,4.5 0,1 1,0 -9z" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.4" android:strokeLineCap="round"
+        android:pathData="M12,2v2.2M12,19.8V22M2,12h2.2M19.8,12H22M4.9,4.9l1.55,1.55M17.55,17.55l1.55,1.55M4.9,19.1l1.55,-1.55M17.55,6.45l1.55,-1.55" />
+</vector>

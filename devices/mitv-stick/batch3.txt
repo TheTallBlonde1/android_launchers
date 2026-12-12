@@ -1,0 +1,2 @@
+# MiTV Stick, batch 3: user-installed apps that were uninstalled (not system packages), so there is nothing to
+# restore with tools/restore.sh. Keep your own reinstall notes in .personal_info/.

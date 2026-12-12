@@ -1,0 +1,13 @@
+# MiTV Stick, batch 2 (2026-11-16): casting, updates and optional Google/Xiaomi services (owner: none of
+# Chromecast, Mi Cast or firmware updates; remove Google). Play Services, Play Store, GSF, WebView, the keyboard and
+# setupwraith stay: setupwraith owns a saved Wi-Fi network here (cname check), and the rest are core.
+com.google.android.apps.mediashell              # Chromecast receiver
+com.mitv.milinkservice                          # Mi Cast receiver
+com.xiaomi.mitv.updateservice                   # firmware updater: disabled at the owner's request (no OTAs from now on)
+com.google.android.youtube.tv                   # YouTube
+com.google.android.tv.remote.service            # phone remote and the remote's mic bridge
+com.google.android.marvin.talkback              # TalkBack
+com.google.android.tts                          # Google text-to-speech
+com.google.android.sss.authbridge               # Google account auth bridge (no account)
+mitv.service                                    # MiTV service framework for PatchWall (examples/xiaomi-mitv-aesp0)
+com.android.backupconfirm                       # back off, as the earlier debloat had it (enabled for the Sunny backup)

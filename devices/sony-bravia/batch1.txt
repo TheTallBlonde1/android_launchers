@@ -1,0 +1,9 @@
+# Sony BRAVIA 4K GB, batch 1: tracking, Sony/Google content and promos (from examples/sony-bravia-4k-gb)
+tv.samba.ssm
+com.sony.dtv.sonyselect
+com.sony.dtv.promos
+com.sony.dtv.discovery
+com.sony.dtv.bivlinfo
+com.sony.dtv.tvlaunchercustomizer
+com.google.android.tvrecommendations
+android.autoinstalls.config.sony.bravia

@@ -1,0 +1,22 @@
+// The launcher itself: every screen, setting and resource. Not installable on its own; launcher-sony and
+// launcher-mitv wrap it and set their device's defaults in res/values/config.xml.
+plugins {
+    alias(libs.plugins.android.library)
+}
+apply from: rootProject.file('gradle/android-common.gradle')
+
+android {
+    // Java package of every launcher class. The classes' names are stored on the TVs (Home activity,
+    // accessibility helpers), so this stays com.gathin.tvhome even though the apps below it differ.
+    namespace 'com.gathin.tvhome'
+    lint {
+        abortOnError true
+    }
+}
+
+dependencies {
+    implementation libs.androidx.recyclerview
+    implementation libs.androidx.dynamicanimation
+    // Plain JVM tests (src/test), never in an APK.
+    testImplementation libs.junit
+}

@@ -1,29 +1,29 @@
 # The launcher
 
-[Back to the README](../README.md#the-launcher)
+[Back to the README](../README.md)
 
-A small native home screen for Android TV: **about 572 KB**, plain Java, built for TVs with 1 GB of RAM.
+A small native home screen for Android TV: **about 400 KB**, plain Java, built for TVs with 1 GB of RAM.
 No blur, no video, no network permission, no background services. This page has the details the
 README leaves out: settings, languages, remote keys and building it yourself. Every key a theme can
-set is in [`themes/README.md`](../themes/README.md#keys), and the opt-in switches with their
-screenshots are in [`docs/switches.md`](switches.md).
+set is in [`docs/themes.md`](themes.md#keys).
 
 ## Which TVs
 
 The **TV** needs Android 8.0 (API 26) or newer: `minSdk` is a compile-time floor in
-[`launcher/app/build.gradle`](../launcher/app/build.gradle), and the install script asks the TV for
+[`gradle/android-common.gradle`](../gradle/android-common.gradle), and the install script asks the TV for
 `ro.build.version.sdk` before it builds, so an older set is told both numbers instead of failing at
 `pm install` (see [Troubleshooting](TROUBLESHOOTING.md) for what is left on such a set).
 
 ## Build it yourself
 
-It needs JDK 17 and Android SDK platform 34. On macOS: `brew install openjdk@17 android-commandlinetools`
-and `sdkmanager "platforms;android-34" "build-tools;34.0.0"`. On Linux the install script finds
-`~/Android/Sdk` and the `java` on your PATH.
+Docker is all this computer needs: `.\scripts\build.ps1` (see the [README](../README.md) and
+[architecture](architecture.md)). A native build needs JDK 17 and Android SDK platform 34, then
+`./gradlew :launcher-sony:assembleRelease`.
 
 ## Configure
 
-[`config.xml`](../launcher/app/src/main/res/values/config.xml) sets:
+[`launcher-core/.../config.xml`](../launcher-core/src/main/res/values/config.xml) holds the defaults, and each
+device's `config.xml` overrides what differs. It sets:
 
 - the dock order, hidden apps and the Live TV package;
 - columns (tiles shrink from 5 up) and rows under the dock;
@@ -70,7 +70,7 @@ The launcher's own page has these rows, top to bottom:
 
 **Change the default home:** Launcher settings and the optional Default-home tile
 (`show_home_settings_shortcut`) open Android's home picker. Choose the original launcher to stop using
-CleanYourTV as Home, or CleanYourTV to return. The original launcher must be enabled; if the install
+this launcher as Home, or Home to return. The original launcher must be enabled; if the install
 script disabled it, run the [restore script](../README.md#restoring-your-tv) first. Some TVs provide no
 home picker.
 
@@ -99,9 +99,7 @@ weekends, festival greetings and the Shamsi date. Other languages keep their ori
 
 Any TV app can declare its own tile (label, caption, glow). The launcher asks you once per app, keeps it
 hidden by default, and remembers the answer for that app's signing key and card name. Hold OK on Settings
-and choose Module cards to change your mind. How to make one: [`docs/modules.md`](modules.md); the
-contract: [`docs/specs/card.md`](specs/card.md). Ready-made ones are in [`addons/`](../addons/), and
-[cleanyour.tv/addons](https://cleanyour.tv/addons) shows the themes, switches and add-ons together.
+and choose Module cards to change your mind.
 
 ## Clock screensaver
 
@@ -131,7 +129,7 @@ tools/tv.py 'settings put secure screensaver_components com.gathin.tvhome/.Clock
 - With `settings_key_panel` the gear opens a [small quick settings panel](quick-settings-panel.jpg)
   over Home or any app: TV settings, Display, Network, Apps and Launcher settings.
 
-The full `app_keys` format is in the [`themes/README.md` keys table](../themes/README.md#keys).
+The full `app_keys` format is in the [`docs/themes.md` keys table](../docs/themes.md#keys).
 
 ## Navigation and artwork
 

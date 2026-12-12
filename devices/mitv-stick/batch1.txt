@@ -1,0 +1,12 @@
+# MiTV Stick (MiTV-AESP0, Android TV 9), batch 1 (2026-11-16): apps the owner installed and chose to drop.
+# Kept: com.sunnyplus.tv (Sunny TV+, untouched), ch.protonvpn.android, flar2.homebutton (remote buttons).
+com.cloudmosa.puffinTV                          # Puffin TV browser
+com.tiktok.tv                                   # TikTok
+com.plexapp.android                             # Plex
+com.teamseries.lotus                            # Lotus
+com.lonelycatgames.Xplore                       # X-plore file manager
+com.google.android.youtube.tvkids               # YouTube Kids
+com.mxtech.videoplayer.ad                       # MX Player (Sunny TV+ uses its own player)
+ru.iptvremote.android.iptv.core                 # IPTV Remote
+com.channel5.my5                                # My5
+eu.chainfire.tv.sideloadlauncher                # Sideload Launcher

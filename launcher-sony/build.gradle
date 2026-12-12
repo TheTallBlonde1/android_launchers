@@ -1,0 +1,22 @@
+// Sony home screen: launcher-core plus this device's defaults (src/main/res/values/config.xml).
+plugins {
+    alias(libs.plugins.android.application)
+}
+apply from: rootProject.file('gradle/android-common.gradle')
+apply from: rootProject.file('gradle/android-app.gradle')
+
+android {
+    namespace 'com.gathin.tvhome.sony'
+
+    defaultConfig {
+        // The same id on every device: it is what the TV's Home setting, the accessibility helpers and the
+        // saved launcher settings are filed under, so changing it would lose all three.
+        applicationId 'com.gathin.tvhome'
+        versionCode providers.gradleProperty('launcherVersionCode').get().toInteger()
+        versionName providers.gradleProperty('launcherVersionName').get()
+    }
+}
+
+dependencies {
+    implementation project(':launcher-core')
+}

@@ -1,0 +1,21 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = "android_launchers"
+
+include ':launcher-core'   // shared launcher code and resources (Android library)
+include ':launcher-sony'   // Sony BRAVIA 4K GB home screen
+include ':launcher-mitv'   // MiTV Stick home screen
+include ':set-internet'    // Set Internet: the Wi-Fi and Ethernet screen the launchers open, also a phone app (no network permissions in the launcher)

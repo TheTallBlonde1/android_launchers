@@ -1,0 +1,14 @@
+{
+  "host": "192.168.1.50",
+  "adb_port": 5555,
+  "adb_path": "",
+  "launcher": {
+    "device_label": "Living Room",
+    "input_tiles": [
+      "Cable Box|com.sony.dtv.tvinput.external/.ExternalTvInputService/HW2|#9E1328|tv|HDMI 1",
+      "Game Console|com.sony.dtv.tvinput.external/.ExternalTvInputService/HW3|#13661A|gamepad|HDMI 2",
+      "Streaming Stick|com.sony.dtv.tvinput.external/.ExternalTvInputService/HW5|#A34A0A|stick|HDMI 4"
+    ]
+  },
+  "removed_packages": []
+}

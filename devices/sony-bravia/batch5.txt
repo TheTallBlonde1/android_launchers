@@ -1,0 +1,11 @@
+# batch 5: streaming apps not used, and Live TV extras (HDMI only; com.sony.dtv.tvx stays, it carries HDMI)
+com.netflix.ninja
+com.amazon.amazonvideo.livingroom
+com.google.android.youtube.tv
+com.vewd.core.integration.dia                   # Internet Browser UI (com.vewd.core.service stays)
+com.sony.dtv.youview
+com.youview.tv.servicehost
+com.sony.dtv.hbbtvlauncher
+com.sony.dtv.tuningconfirmation_dvbt
+com.sony.dtv.tuningconfirmation_dvbs
+com.sony.dtv.tvxlauncher.titlelist

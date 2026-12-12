@@ -1,0 +1,23 @@
+// Release settings every installable app shares (launchers and the Wi-Fi app).
+// Apply with: apply from: rootProject.file('gradle/android-app.gradle')
+android {
+    buildTypes {
+        release {
+            // R8 strips and optimises the code: smaller APK, faster start on a slow TV CPU.
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),
+                    rootProject.file('gradle/launcher-proguard.pro')
+            // Sideloaded over ADB, never published. The key comes from $ANDROID_USER_HOME/debug.keystore,
+            // so scripts/build.ps1 picks the right one per device (see docs/signing.md).
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    packagingOptions {
+        resources {
+            // Kotlin metadata pulled in by AndroidX. These apps are plain Java and never read it.
+            excludes += ['kotlin/**', 'META-INF/*.version', 'META-INF/*.kotlin_module', 'DebugProbesKt.bin']
+        }
+    }
+}

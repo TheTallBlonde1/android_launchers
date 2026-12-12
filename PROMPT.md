@@ -1,11 +1,12 @@
+
 # The prompt
 
 Paste this into Claude Code (or another coding assistant with shell access) on a computer that is
 on the same Wi-Fi as the TV. Works on Android TV / Google TV sets (Xiaomi, TCL, Hisense, Sony,
 OnePlus, Realme, Nvidia Shield and most others). It will not work on Samsung Tizen, LG webOS or
-Fire TV. For Samsung, LG, Roku and other non-Android TVs, use https://cleanyour.tv/not-android instead:
-it turns off the tracking with the remote. If you cloned this repo, mention that: the assistant can reuse `tools/` and `launcher/`
-instead of writing them from scratch, and only needs to edit `launcher/.../values/config.xml`.
+Fire TV. For Samsung, LG, Roku and other non-Android TVs, nothing here applies: turn the tracking off
+in the TV's own settings with the remote. If you cloned this repo, mention that: the assistant can reuse `tools/` and the launcher modules
+instead of writing them from scratch, and only needs to edit `launcher-<device>/src/main/res/values/config.xml`.
 
 Before you start, on the TV: Settings → Device Preferences → About → press OK on "Build" 7 times,
 then go back → Developer options → turn on USB debugging (and Network/ADB debugging if your TV
@@ -16,11 +17,10 @@ adapter on that port can drop the same way, so plan to do the whole session in o
 ---
 
 I want to debloat my Android TV and replace its launcher with a clean Apple TV style home screen.
-My TV model is: <MODEL NAME HERE>. Work on the real device, step by step, and verify everything you
+My TV model Sony BRAVIA. Work on the real device, step by step, and verify everything you
 do with screenshots pulled from the TV. Ask me before anything that depends on my preferences.
 Where these steps name a file under `tools/`, `docs/` or `examples/` that is not in your working
-folder, you are running without this repo: clone it first with
-`git clone https://github.com/Gathin23/cleanyourtv` and work from there, so `tools/disable.sh` and the
+folder, you are running without this repo: open this repository's folder (android_launchers) first and work from there, so `tools/disable.sh` and the
 rest keep their safety checks, rather than stopping or writing your own.
 
 Connect
@@ -41,8 +41,8 @@ Connect
   Some firmware runs network ADB on another fixed port instead (a projector used 5877): if 5555 refuses and
   nothing advertises Wireless debugging, scan the TV's own TCP ports and try each open one with `TV_PORT`.
 - If the TV turns out not to be Android TV / Google TV (no ADB port at all, or it identifies as Tizen,
-  webOS, Roku OS, VIDAA or SmartCast), stop and tell me to use https://cleanyour.tv/not-android, which
-  turns off the tracking with the remote. Nothing in this repo applies to it.
+  webOS, Roku OS, VIDAA or SmartCast), stop and tell me to turn the tracking off in the TV's own settings with the
+  remote. Nothing in this repo applies to it.
 - Tell me when the "Allow USB debugging?" prompt will appear on the TV so I can accept it.
 - If `adb install` hangs on Android 14 it is waiting for an on-screen confirmation; push the APK and run
   `pm install -r` over the shell instead.
@@ -95,8 +95,8 @@ Debloat
   `com.android.phone`, `com.android.settings`, `com.android.tv.settings` and `android`, nor the TV
   middleware (`com.cltv.mal`, `com.mediatek.tis`, `com.mediatek.tv.service`, `com.mediatek.tv.agent`:
   a Haier set restarted in a loop with `com.cltv.mal` off,
-  [#1578](https://github.com/Gathin23/cleanyourtv/issues/1578)). An original Mi TV Stick never booted again after a list took the first six
-  ([#884](https://github.com/Gathin23/cleanyourtv/issues/884)); `tools/disable.sh` refuses such a list.
+  #1578). An original Mi TV Stick never booted again after a list took the first six
+  (#884); `tools/disable.sh` refuses such a list.
 - Before touching streaming apps, voice assistant, Chromecast, Miracast or the update service, ask me
   which ones I use with a checklist question and disable only what I don't tick.
 - Run `pm` commands one per shell call, chained commands may silently stop after the first.

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Keys, plus one tap: no accessibilityEventTypes (0), so the system never calls into the launcher for
+     accessibility events, which both services ignore. Key filtering depends only on
+     flagRequestFilterKeyEvents and canRequestFilterKeyEvents, not on the event types.
+     stock_home_redirect and speaker_pill are the exceptions: HomeKeyService adds typeWindowStateChanged at runtime.
+     canPerformGestures is for speaker_pill only: SpeakerPicker taps a row of Sony's own Speakers dialog, the only way to
+     make the TV hand the soundbar over (see SpeakerPicker). There is no canRetrieveWindowContent: nothing on screen is read. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagRequestFilterKeyEvents"
+    android:canRequestFilterKeyEvents="true"
+    android:canPerformGestures="true"
+    android:description="@string/home_key_description" />

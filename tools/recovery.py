@@ -15,7 +15,7 @@ disabled, and reset Home and the animation scales to fixed values instead of to 
 before. Both scripts now go through this record: `disable.sh` writes it before the first command
 reaches the TV, and `restore.sh` replays it.
 
-Records live in ~/.cleanyourtv/, one per TV and list. The first one wins: a retry after a
+Records live in ~/.android_launchers/records/, one per TV and list. The first one wins: a retry after a
 half-applied list must not record the broken state as the original. The TV is the address it was
 reached at, so a set that takes a new address gets a new record: save() warns when a record under
 another address still holds, as enabled, a package it just found disabled (#2139), and --commands,
@@ -52,7 +52,7 @@ NOTHING_RECORDED = "Nothing was recorded and nothing was sent to the TV."
 # was on, restoring Home to it would leave the stock launcher's Home unused, so restore goes back to the
 # stock one instead. When the stock launcher was already off then, this launcher keeps Home (#1714).
 CUSTOM_LAUNCHER = "com.gathin.tvhome"
-# The stock launchers launcher/build-and-install.sh knows (its KNOWN_STOCK_LAUNCHERS). save() records
+# The stock launchers scripts/install-launcher.ps1 knows (its KNOWN_STOCK_LAUNCHERS). save() records
 # the state of each one installed, listed or not, so restore turns one back on only when it was on
 # before cleanup (#1714). tests/test_restore_stock_launcher.py keeps the two lists in step.
 STOCK_LAUNCHERS = ("com.google.android.tvlauncher", "com.google.android.apps.tv.launcherx",
@@ -102,7 +102,7 @@ def read_list(path):
         text = Path(path).read_text(encoding="utf-8-sig", errors="replace")
     except OSError as e:
         raise SystemExit(f"could not read {path} ({e.strerror or e}). Nothing was sent to the TV: "
-                         f"pass the debloat list, e.g. examples/<your tv>/debloat.txt")
+                         f"pass the debloat list, e.g. devices/<device>/batch1.txt")
     names = []
     for number, line in enumerate(text.splitlines(), 1):
         line = line.split("#", 1)[0].strip()
@@ -151,7 +151,7 @@ def list_digest(list_path):
 def record_name(list_path, tag):
     digest = list_digest(list_path)
     tag = re.sub(r"[^A-Za-z0-9.-]", "_", tag or "no-host")
-    return Path.home() / ".cleanyourtv" / f"recovery-{tag}-{digest}.json"
+    return Path.home() / ".android_launchers" / "records" / f"recovery-{tag}-{digest}.json"
 
 
 def records_under_other_addresses(list_path, path):
@@ -509,7 +509,7 @@ def save(list_path, host):
     targets = packages + ([home_package] if home_package and home_package not in packages else [])
     # So may an installed stock launcher: undo needs its state from before, so that it turns it back
     # on only when it was on (#1714). One the factory had disabled (examples/verizon-stream-tv), or
-    # that launcher/build-and-install.sh had disabled before this list, is recorded as disabled and
+    # that scripts/install-launcher.ps1 had disabled before this list, is recorded as disabled and
     # stays off.
     targets += [name for name in STOCK_LAUNCHERS if name in installed and name not in targets]
     # A Home that is no launcher (setupwraith's recovery screen, a FallbackHome, a factory test) is not
@@ -555,7 +555,7 @@ def save(list_path, host):
             "If this is that TV on a new address (a new DHCP lease, or the Wi-Fi forget and re-join "
             "the setupwraith step asks for), undo run from here leaves those off. Run tools/restore.sh "
             "at the old address first, or move that record to "
-            f"~/.cleanyourtv/{path.name} once you are sure it is this TV.\n"
+            f"~/.android_launchers/records/{path.name} once you are sure it is this TV.\n"
             "If this is a second set cleaned with the same list, nothing is wrong: both records "
             "stay.\n")
     return 0
@@ -617,7 +617,7 @@ def restore_commands(list_path, stock, host):
 
     # The stock launcher comes back only when the record holds it as enabled, which re_enable above
     # already covers (#1714): restore enables what was on before cleanup and nothing else. One the
-    # record holds as disabled was off before this list (the factory, or launcher/build-and-install.sh
+    # record holds as disabled was off before this list (the factory, or scripts/install-launcher.ps1
     # before the list), and one it does not hold at all (a record taken before save() noted the stock
     # launchers) cannot be said to have been on, so neither is turned on here.
     fallback = stock or "com.google.android.tvlauncher"

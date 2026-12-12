@@ -204,7 +204,7 @@ if (-not $tvinputAllow -and $pkgs.Count -gt 0) {
     # neither block nor error (NOCHK) is one the guard cannot read: the package is kept on (#1753).
     # The marker echoed after `; true` is what proves the loop ran: tv.py --batch exits 0 even when the
     # TV's shell rejected the loop, so a missing marker has to mean the check did not happen (#3186).
-    $marker = 'cleanyourtv-tvinput-' + [guid]::NewGuid().ToString('N')
+    $marker = 'android_launchers-tvinput-' + [guid]::NewGuid().ToString('N')
     $loop = 's=$(getprop ro.build.version.sdk); for p in ' + ($pkgs -join ' ') + '; do d=$(dumpsys package $p 2>/dev/null); case $d in *"requested permissions:"*) printf ''%s\n'' "$d" | sed -n -E ''/requested permissions:/,/(install|runtime) permissions:|User [0-9]+:/p'' | grep -q TV_INPUT_HARDWARE && echo $p;; *"grantedPermissions:"*) printf ''%s\n'' "$d" | sed -n -E ''/grantedPermissions:/,/(install|runtime) permissions:|User [0-9]+:/p'' | grep -q TV_INPUT_HARDWARE && echo $p;; *"Service Resolver Table:"*) printf ''%s\n'' "$d" | grep -q ''android.media.tv.TvInputService'' && echo $p;; *"Unable to find"*) :;; *"hung system process"*) echo "HUNG $p";; *"Package [$p]"*) [ "${s:-0}" -ge 23 ] 2>/dev/null || echo "NOCHK $p";; *) echo "NOCHK $p";; esac; done; true; echo ' + $marker
     # Through stdin: Windows PowerShell 5.1 drops every double quote from a native argument, so the TV's
     # shell got the loop without its quotes, printed nothing, and the guard passed in silence (#263, #3186).

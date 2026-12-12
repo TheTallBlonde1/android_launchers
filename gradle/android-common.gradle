@@ -1,0 +1,16 @@
+// Settings every Android module shares. Apply with:
+//   apply from: rootProject.file('gradle/android-common.gradle')
+// after the Android plugin, so the `android` block exists.
+android {
+    compileSdk 34
+
+    defaultConfig {
+        minSdk 26      // the launcher uses APIs from Android 8
+        targetSdk 34
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

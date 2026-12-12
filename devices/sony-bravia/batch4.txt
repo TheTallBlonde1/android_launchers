@@ -1,0 +1,12 @@
+# batch 4: features the owner does not use (chosen 2026-11-16)
+com.google.android.apps.mediashell              # Chromecast built-in
+com.google.android.katniss                      # Google Assistant / voice search
+com.google.android.tv.remote.service            # Android TV phone-app remote
+com.sony.dtv.smartmediaapp                      # USB Media Player
+com.sony.dtv.osat.music                         # USB music player
+screnmirroring.com                              # Screen mirroring (Miracast)
+com.sony.dtv.networkapp.wifidirect
+com.sony.huey.dlna.module                       # DLNA renderer
+com.sony.huey.dlna.renderersettings
+com.sonyericsson.dlna
+com.sony.dtv.smarthomesettings                  # TV Control Setup with Amazon Alexa

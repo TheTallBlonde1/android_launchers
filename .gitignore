@@ -1,23 +1,35 @@
+# Python environments and caches
 tools/venv
 tools/adbkey/
 __pycache__/
-launcher/.gradle/
-launcher/build/
-launcher/app/build/
-launcher/local.properties
-# your own TV's dumps (serial, android_id, device names) stay local
-backup/
-# session screenshots and working notes (may show the Wi-Fi name or account avatar) stay local
-shots/
-work/
-# Perfetto traces from tools/trace.py: large, and they hold the TV's process list
-traces/
-# Results from tools/bench.py: result.json carries the address the run was given and the TV's fingerprint.
-bench-results/
-.DS_Store
+*.pyc
 
-# Generated install bundles and JVM crash reports stay out of contributions.
+# Gradle / Android build output
+.gradle/
+build/
+local.properties
 *.apk
 *.aab
-launcher/hs_err_pid*.log
-launcher/replay_pid*.log
+hs_err_pid*.log
+replay_pid*.log
+
+# Your own devices' dumps (serial, android_id, device names), screenshots and reports stay local
+backup/
+shots/
+reports/
+
+# Signing keys never belong in the repository (they live in ~/.android_launchers/keys, see docs/signing.md)
+*.keystore
+*.jks
+
+# Editor settings hold this PC's paths
+.vscode/
+
+.DS_Store
+
+.my-prompts/
+
+# Your own addresses, names and notes stay local; only the README and templates are published
+.personal_info/*
+!.personal_info/README.md
+!.personal_info/*.example.json

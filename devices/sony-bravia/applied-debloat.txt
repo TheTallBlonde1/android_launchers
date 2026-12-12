@@ -1,0 +1,85 @@
+# Sony BRAVIA 4K GB (BRAVIA_ATV2_EU), Android TV 9, build PTT1.190515.001.S54 672201. Applied 2026-11-16 in five batches.
+# Batches 1-5 applied first, 6-8 later the same day. Everything below was DISABLED (pm disable-user --user 0), not uninstalled. Re-enable one: tools/tv.py 'pm enable <package>'.
+# Kept on purpose: com.sony.dtv.tvx (HDMI inputs), firmware updater, Play Store/Services, Pluto TV, keyboard, remote/Bluetooth.
+
+# Sony BRAVIA 4K GB, batch 1: tracking, Sony/Google content and promos (from examples/sony-bravia-4k-gb)
+tv.samba.ssm
+com.sony.dtv.sonyselect
+com.sony.dtv.promos
+com.sony.dtv.discovery
+com.sony.dtv.bivlinfo
+com.sony.dtv.tvlaunchercustomizer
+com.google.android.tvrecommendations
+android.autoinstalls.config.sony.bravia
+
+# batch 2: retail demo, telemetry, remote support and feedback
+com.sony.dtv.demomode
+com.sony.dtv.demosupport
+com.sony.dtv.multiscreendemo
+com.sony.dtv.da.service
+com.qterics.da.product
+com.sony.dtv.sonybugreportsys
+com.google.android.tv.bugreportsender
+com.google.android.feedback
+com.sony.dtv.b2b.vendorprotocol
+
+# batch 3: preloaded apps
+com.sony.dtv.customersupport
+com.sony.dtv.smarthelp
+com.sony.dtv.imanual
+com.google.android.youtube.tvmusic
+com.google.android.videos
+com.google.android.play.games
+com.google.android.backdrop
+
+# batch 4: features the owner does not use (chosen 2026-11-16)
+com.google.android.apps.mediashell              # Chromecast built-in
+com.google.android.katniss                      # Google Assistant / voice search
+com.google.android.tv.remote.service            # Android TV phone-app remote
+com.sony.dtv.smartmediaapp                      # USB Media Player
+com.sony.dtv.osat.music                         # USB music player
+screnmirroring.com                              # Screen mirroring (Miracast)
+com.sony.dtv.networkapp.wifidirect
+com.sony.huey.dlna.module                       # DLNA renderer
+com.sony.huey.dlna.renderersettings
+com.sonyericsson.dlna
+
+# batch 5: streaming apps not used, and Live TV extras (HDMI only; com.sony.dtv.tvx stays, it carries HDMI)
+com.netflix.ninja
+com.amazon.amazonvideo.livingroom
+com.google.android.youtube.tv
+com.vewd.core.integration.dia                   # Internet Browser UI (com.vewd.core.service stays)
+com.sony.dtv.youview
+com.youview.tv.servicehost
+com.sony.dtv.hbbtvlauncher
+com.sony.dtv.tuningconfirmation_dvbt
+com.sony.dtv.tuningconfirmation_dvbs
+com.sony.dtv.tvxlauncher.titlelist
+
+# batch 6 (2026-11-16): apps the owner asked to remove, plus optional Google/Sony services other tested lists disable
+tv.pluto.android                                # Pluto TV (owner: remove streaming apps)
+com.sony.dtv.tvxlauncher.programguide           # Programme Guide (owner: remove)
+com.sony.dtv.timers                             # Timers (owner: remove)
+com.sony.dtv.smarthomesettings                  # "TV Control Setup with Amazon Alexa" (owner: remove). Requests TV_INPUT_HARDWARE but
+                                                # serves no TvInputService (pm query-services), so applied with TVINPUT_ALLOW=1
+com.google.android.partnersetup                 # Google partner setup / client id
+com.google.android.syncadapters.calendar        # calendar sync, nothing on the TV uses it
+com.google.android.syncadapters.contacts        # contacts sync
+com.google.android.speech.pumpkin               # offline "Ok Google" hotword, Assistant is off
+com.sony.dtv.remoteaccess                       # Sony remote-access agent (location + usage stats + internet)
+com.sony.dtv.dialservice                        # DIAL second-screen casting, casting is off
+
+# batch 7 (2026-11-16): Sony telemetry and network servers. Not in any tested list before this TV: check inputs after.
+com.sony.dtv.interactivetvutil                  # Action/Application log collectors (usage stats + internet). Persistent.
+com.sony.dtv.webapi.core                        # REST API behind nginx on port 80 (phone apps, IP control, home automation)
+com.sony.dtv.hddmgr                             # USB HDD recording manager: no USB storage, no Live TV
+
+# batch 8 (2026-11-16): optional Google packages (owner: "remove Google"). Play Services, Play Store, GSF, WebView,
+# the keyboard and the other core packages stay: the TV needs them and this repo never disables them.
+com.google.android.tungsten.setupwraith         # setup wizard; saved Wi-Fi belongs to the system (cname checked), not to it
+com.google.android.leanbacklauncher             # old Android TV launcher, no HOME activity on this build
+com.google.android.onetimeinitializer           # first-boot initialiser
+com.google.android.sss.authbridge               # Google account auth bridge (no Google account on this TV)
+com.google.android.backuptransport              # Google cloud backup
+com.google.android.marvin.talkback              # TalkBack screen reader (Google)
+com.google.android.tts                          # Google text-to-speech

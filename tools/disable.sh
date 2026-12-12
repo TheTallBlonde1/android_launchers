@@ -190,14 +190,14 @@ if [ -z "${FORCE_HOME:-}" ] && [ -n "$PKGS" ]; then
       fi
       if [ -z "$OTHERS" ]; then
         echo "Skipping $HOME_PKG: it owns Home, and no other app that can answer Home is installed and" >&2
-        echo "staying enabled. Make the new launcher Home first (launcher/build-and-install.sh), then run" >&2
+        echo "staying enabled. Make the new launcher Home first (scripts/install-launcher.ps1), then run" >&2
         echo "this list again to disable the old one; or set FORCE_HOME=1 if you can still reach the TV." >&2
         drop_pkg "$HOME_PKG"
       elif [ -n "$SETUP_HOME" ]; then
         echo "Skipping $HOME_PKG: it owns Home, and $SETUP stays enabled and answers Home" >&2
         echo "ahead of the other launchers here, so with $HOME_PKG disabled Home would go to its" >&2
         echo "RecoveryActivity, the black screen system_server can crash-loop on (docs/TROUBLESHOOTING.md)." >&2
-        echo "Make the new launcher Home first (launcher/build-and-install.sh), or disable setupwraith in" >&2
+        echo "Make the new launcher Home first (scripts/install-launcher.ps1), or disable setupwraith in" >&2
         echo "the same run (if it was skipped for the Wi-Fi network, forget the network and join it again" >&2
         echo "in Settings > Network & Internet), then run this list again; or set FORCE_HOME=1 if you can" >&2
         echo "still reach the TV." >&2
