@@ -1,0 +1,35 @@
+# Python environments and caches
+tools/venv
+tools/adbkey/
+__pycache__/
+*.pyc
+
+# Gradle / Android build output
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+hs_err_pid*.log
+replay_pid*.log
+
+# Your own devices' dumps (serial, android_id, device names), screenshots and reports stay local
+backup/
+shots/
+reports/
+
+# Signing keys never belong in the repository (they live in ~/.android_launchers/keys, see docs/signing.md)
+*.keystore
+*.jks
+
+# Editor settings hold this PC's paths
+.vscode/
+
+.DS_Store
+
+.my-prompts/
+
+# Your own addresses, names and notes stay local; only the README and templates are published
+.personal_info/*
+!.personal_info/README.md
+!.personal_info/*.example.json

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+    <uses-feature android:name="android.hardware.wifi" android:required="false" />
+    <uses-feature android:name="android.hardware.ethernet" android:required="false" />
+
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <!-- Only for the speed test, run when you press it: public IP (api.ipify.org) and a 25 MB download
+         (speed.cloudflare.com). Nothing runs in the background. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Android lists nearby networks only with location: granted with pm grant at install (TV), asked for (phone). -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"
+        tools:ignore="CoarseFineLocation" />
+    <!-- Switches location on for a scan and back off afterwards: granted with pm grant at install. -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+
+    <application
+        android:allowBackup="false"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.TvWifi">
+
+        <!-- The class keeps its old name: the launchers' wifi_app setting is com.gathin.tvwifi/.WifiActivity.
+             No launcher category here: on a TV it is opened only by the home screen's network button, so it never
+             shows as a tile. The phone build adds the launcher entry and lifts the landscape lock. -->
+        <activity
+            android:name=".WifiActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode"
+            android:screenOrientation="landscape" />
+    </application>
+</manifest>

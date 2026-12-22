@@ -1,0 +1,22 @@
+{
+  "host": "192.168.1.60",
+  "adb_port": 5555,
+  "adb_path": "",
+  "launcher": {
+    "device_label": "Bedroom Stick",
+    "input_tiles": [
+      "My TV App|app:com.example.tv|#A34A0A|sun"
+    ],
+    "app_keys": [
+      "219:com.example.tv"
+    ]
+  },
+  "app_first_install": "",
+  "removed_packages": [],
+  "favourite_app": {
+    "name": "My TV App",
+    "package": "com.example.tv",
+    "version": "",
+    "data_file": ""
+  }
+}

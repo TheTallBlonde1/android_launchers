@@ -1,0 +1,44 @@
+// Set Internet: the network screen (Wi-Fi and Ethernet) opened from the launchers' network button (config key
+// wifi_app), and the same screen as a phone app. A separate app so the launchers keep no network, Wi-Fi-change or
+// location permissions.
+//
+// The module was called wifi-app. applicationId and namespace stay com.gathin.tvwifi on purpose: the TVs store them
+// (the launcher's wifi_app setting, the pm grants, theme.json's folder), so changing them would orphan all three.
+plugins {
+    alias(libs.plugins.android.application)
+}
+apply from: rootProject.file('gradle/android-common.gradle')
+apply from: rootProject.file('gradle/android-app.gradle')
+
+android {
+    namespace 'com.gathin.tvwifi'
+
+    defaultConfig {
+        applicationId 'com.gathin.tvwifi'
+        versionCode 4
+        versionName '2.0'
+    }
+
+    // One code base, two installs. The screen picks its layout at run time from the display (Form), so a TV that
+    // runs the phone build, or a tablet, still gets a layout that fits.
+    flavorDimensions = ['form']
+    productFlavors {
+        // Android TV: opened only by the launchers' network button, never a tile; landscape.
+        tv { dimension 'form' }
+        // Phones and tablets: a launcher icon, any orientation, Android's own dialogs for the Wi-Fi changes that
+        // Android 10 and later no longer let an ordinary app make (src/phone/AndroidManifest.xml).
+        phone { dimension 'form' }
+    }
+
+    lint {
+        // The TV build is sideloaded onto Android 9 TVs, where the pre-Q Wi-Fi calls still work and the grants come
+        // from adb. The phone build reaches those calls only on Android 9 and older (WifiActivity.modern()).
+        disable 'MissingPermission', 'ProtectedPermissions', 'CoarseFineLocation', 'ExpiredTargetSdkVersion',
+                // No tile on purpose in the TV build: only the home screen's network button opens it.
+                'MissingLeanbackLauncher'
+    }
+}
+
+dependencies {
+    testImplementation libs.junit
+}

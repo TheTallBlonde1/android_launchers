@@ -1,0 +1,12 @@
+{
+  "background": "#05070C",
+  "text": "#F2F5F8",
+  "muted": "#9EF2F5F8",
+  "line": "#1FFFFFFF",
+  "good": "#4ADE80",
+  "warn": "#FFB454",
+  "bad": "#FF5A5F",
+  "focus": "#5EA8FF",
+  "button_icons": true,
+  "focus_grow": true
+}

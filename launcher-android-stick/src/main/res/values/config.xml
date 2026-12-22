@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android stick defaults. Everything not set here comes from launcher-core's config.xml.
+  No HDMI tiles and no speaker button. Which app gets a tile or a remote button is yours to choose: set
+  "input_tiles", "app_keys" and "hidden_apps" in .personal_info/stick-settings.json (see the example there).
+-->
+<resources>
+
+    <!-- No grid apps are pulled into the dock: your own tiles are the whole home. -->
+    <bool name="fill_dock">false</bool>
+
+    <string-array name="hidden_apps">
+        <item>com.android.vending</item>
+        <item>ch.protonvpn.android</item>
+        <item>flar2.homebutton</item>
+        <item>com.gathin.tvwifi</item>
+    </string-array>
+
+    <string name="device_label" translatable="false">Android Stick</string>
+
+</resources>

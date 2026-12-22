@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Project checks
+        run: python -m unittest discover -s tests/unit -v
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      - name: Install SDK platform and build tools
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+      # Unit tests and lint for the launcher and Set Internet, then every APK. CI signs with a throwaway debug key:
+      # real releases use the per-device keys (docs/signing.md).
+      - name: Test, lint and build
+        run: ./gradlew --no-daemon --console=plain :launcher-core:testReleaseUnitTest :launcher-core:lintRelease :launcher-android-tv:lintRelease :launcher-android-stick:lintRelease :set-internet:testTvReleaseUnitTest :set-internet:lintTvRelease :set-internet:lintPhoneRelease assembleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: "**/build/reports/"
+          if-no-files-found: ignore

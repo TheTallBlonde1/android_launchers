@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 108 x 108 with the artwork inside the 66 x 66 safe zone: a faint full track, a green three-quarter arc from the
+     top (the home screen's "connected, strong" ring) and a white dot in the middle. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M54,30 A24,24 0 1,1 53.99,30"
+        android:strokeWidth="5"
+        android:strokeColor="#24FFFFFF"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M54,30 A24,24 0 1,1 30,54"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeColor="#4ADE80"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M54,54 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0"
+        android:fillColor="#F2F5F8" />
+</vector>
